@@ -10,8 +10,8 @@ public class PrimeChecker {
         // 1. Handle edge cases: numbers <= 1 are not prime
         if (number <= 1) {
             isPrime = false;
-        } else {
-            for (int i = 2; i<= number; i++) {
+        } else { //Optimized loop: check up to square root (i * i <= number)
+            for (int i = 2; i*i<= number; i++) {
                 if (number % i == 0) {
                     isPrime = false;
                     break; // Found a factor, exit early!
